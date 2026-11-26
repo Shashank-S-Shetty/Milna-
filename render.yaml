@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: milna
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/config
+    envVars:
+      - key: NODE_VERSION
+        value: 22.13.0
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_KEY
+        sync: false        # you will be asked to type a value in the Render dashboard
+      - key: DEMO_MODE
+        value: "1"

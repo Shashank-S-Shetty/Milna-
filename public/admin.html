@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Milna admin</title>
+<link rel="stylesheet" href="/style.css"></head><body><div id="app" style="max-width:640px">
+<div class="top"><a class="logo" href="/">Milna<small>founder dashboard</small></a></div>
+<form id="k" class="card"><label>Admin key</label><input id="key" type="password" required><button class="btn" style="margin-top:12px">View metrics</button></form>
+<div id="out"></div></div>
+<script>
+const f=(n)=>Number(n||0).toLocaleString('en-IN');
+document.getElementById('k').onsubmit=async(e)=>{e.preventDefault();
+ const r=await fetch('/api/admin/stats?key='+encodeURIComponent(document.getElementById('key').value));
+ const o=document.getElementById('out'); if(!r.ok){o.innerHTML='<div class="warnbox">Wrong key</div>';return}
+ const d=await r.json(); const fn=d.funnel; const top=fn.signed_up||1;
+ const bar=(k,v)=>`<div class="kv"><span>${k}</span><span><b>${f(v)}</b> <span class="small muted">${Math.round(100*v/top)}% of signups</span></span></div>`;
+ o.innerHTML=`<div class="card"><b>Funnel</b>${Object.entries(fn).map(([k,v])=>bar(k.replace(/_/g,' '),v)).join('')}</div>
+ <div class="card"><b>Users</b>${Object.entries(d.users).map(([k,v])=>`<div class="kv"><span>${k}</span><b>${f(v)}</b></div>`).join('')}</div>
+ <div class="card"><b>Revenue (₹, test mode)</b>${Object.entries(d.revenue_inr).map(([k,v])=>`<div class="kv"><span>${k.replace(/_/g,' ')}</span><b>₹${f(v)}</b></div>`).join('')}</div>
+ <div class="card"><b>Match outcomes</b>${d.match_outcomes.map(x=>`<div class="kv"><span>${x.r||'in progress'}</span><b>${x.n}</b></div>`).join('')||'<span class="muted small">None yet</span>'}</div>
+ <div class="card"><b>Safety</b>${Object.entries(d.safety).map(([k,v])=>`<div class="kv"><span>${k.replace(/_/g,' ')}</span><b>${f(v)}</b></div>`).join('')}</div>`};
+</script></body></html>

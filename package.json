@@ -1,0 +1,10 @@
+{
+  "name": "milna",
+  "version": "1.0.0",
+  "description": "Milna - plans before profiles. A dating app where you meet over a plan, not a swipe.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node test.js" },
+  "engines": { "node": ">=22.13" },
+  "license": "MIT",
+  "dependencies": { "express": "^4.21.2" }
+}
